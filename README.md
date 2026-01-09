@@ -44,6 +44,30 @@ Optional query params (repeatable):
 ./.venv/bin/python -m scripts.get_endpoint_list --param top=100 --param skip=0
 ```
 
+Write a CSV snapshot (flattens all fields into columns):
+
+```bash
+./.venv/bin/python -m scripts.get_endpoint_list --write-csv
+```
+
+Custom CSV path:
+
+```bash
+./.venv/bin/python -m scripts.get_endpoint_list --write-csv --csv-path output/endpoints.csv
+```
+
+Split endpoints into four CSV files by `eppAgent.componentVersion`:
+
+```bash
+./.venv/bin/python -m scripts.split_endpoints_by_component_version
+```
+
+Files are written to `output/` with a `YYYY-MM-DD-HH-MM-` prefix, for example:
+
+```
+output/2025-01-09-12-30-latestVersion.csv
+```
+
 ## Notes
 
 - Scripts use the standard `Authorization: Bearer <token>` header.
